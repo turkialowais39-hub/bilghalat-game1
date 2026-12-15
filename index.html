@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بالغلط | الأقسام الرئيسية وفروعها المصورة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F9F7FC;
+      --bg-card: #FFFFFF;
+      --purple: #6D28D9;
+      --purple-dark: #4C1D95;
+      --purple-soft: #EDE9FE;
+      --pink-accent: #EC4899;
+      --text-main: #1E1B2E;
+      --text-muted: #6B657D;
+      --border: #E5E0F0;
+      --success: #059669;
+      --danger: #DC2626;
+      --shadow: 0 10px 26px rgba(76, 29, 149, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    .topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand-mini { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--purple), var(--pink-accent));
+      color: #fff; font-weight: 900; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-mini strong { font-size: 1.2rem; color: var(--purple-dark); }
+    .brand-mini span { font-size: 0.78rem; color: var(--text-muted); display: block; font-weight: 700; }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      border: none; border-radius: 11px; padding: 9px 16px;
+      font-weight: 800; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 6px 16px rgba(109, 40, 217, 0.22); }
+    .btn-purple:hover { background: var(--purple-dark); }
+    .btn-ghost { background: transparent; color: var(--purple-dark); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--purple-soft); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; border-radius: 9px; }
+
+    .wrap { max-width: 1140px; margin: 24px auto; padding: 0 18px; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeUp 0.25s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .picker-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 18px;
+    }
+    .picker-title h1 { font-size: 1.65rem; font-weight: 900; color: var(--purple-dark); display: flex; align-items: center; gap: 8px; }
+    .picker-title p { color: var(--text-muted); font-size: 0.92rem; font-weight: 600; margin-top: 4px; }
+
+    .picker-controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .selected-pill {
+      background: var(--purple-soft); color: var(--purple-dark);
+      padding: 7px 14px; border-radius: 999px; font-weight: 900; font-size: 0.9rem;
+    }
+
+    .teams-strip {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 18px; margin-bottom: 18px; display: grid;
+      grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    @media (max-width: 720px) { .teams-strip { grid-template-columns: 1fr; } }
+    .teams-strip input {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); font-weight: 700; outline: none;
+    }
+    .teams-strip input:focus { border-color: var(--purple); }
+
+    .cat-tabs {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px;
+      margin-bottom: 22px; border-bottom: 1px solid var(--border);
+    }
+    .cat-tab {
+      background: #fff; border: 1.5px solid var(--border); color: var(--text-muted);
+      padding: 8px 16px; border-radius: 12px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+    }
+    .cat-tab.active {
+      background: var(--purple-soft); color: var(--purple-dark); border-color: var(--purple);
+    }
+
+    .category-banner {
+      border-radius: 22px; padding: 28px 26px; color: #fff; margin-bottom: 20px;
+      position: relative; overflow: hidden; box-shadow: var(--shadow);
+      background-size: cover; background-position: center;
+    }
+    .category-banner::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(46, 16, 101, 0.92) 0%, rgba(109, 40, 217, 0.78) 60%, rgba(236, 72, 153, 0.55) 100%);
+    }
+    .banner-content { position: relative; z-index: 2; max-width: 600px; }
+    .banner-content h2 { font-size: 1.65rem; font-weight: 900; margin-bottom: 6px; }
+    .banner-content p { font-size: 0.92rem; opacity: 0.92; font-weight: 600; }
+
+    .branches-row {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px; margin-bottom: 28px;
+    }
+
+    .media-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      border: 2.5px solid var(--border); box-shadow: var(--shadow);
+      cursor: pointer; transition: all 0.2s ease; position: relative;
+    }
+    .media-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+    .media-card.selected { border-color: var(--purple); box-shadow: 0 12px 26px rgba(109, 40, 217, 0.22); }
+
+    .media-thumb {
+      height: 155px; width: 100%; background-size: cover; background-position: center;
+      position: relative; display: flex; align-items: flex-end; padding: 14px;
+    }
+    .media-thumb::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(15, 10, 30, 0.78) 100%);
+    }
+    .plus-btn {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.92); color: var(--purple-dark);
+      font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    .media-card.selected .plus-btn { background: var(--purple); color: #fff; }
+
+    .icon-badge {
+      position: absolute; top: 12px; right: 12px; z-index: 3;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--purple); color: #fff; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .thumb-title {
+      position: relative; z-index: 3; color: #fff;
+      font-size: 1.25rem; font-weight: 900; text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+    }
+
+    .media-footer {
+      padding: 11px 16px; display: flex; justify-content: space-between;
+      align-items: center; font-size: 0.82rem; color: var(--text-muted); font-weight: 700;
+      background: #fff;
+    }
+
+    .bottom-dock {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      padding: 12px 24px; display: flex; justify-content: space-between;
+      align-items: center; z-index: 45; box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
+    }
+
+    .score-bar {
+      display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px;
+      margin-bottom: 22px; align-items: center;
+    }
+    @media (max-width: 760px) { .score-bar { grid-template-columns: 1fr; } }
+    .team-card {
+      background: #fff; border: 2px solid var(--border); border-radius: 18px;
+      padding: 14px 18px; box-shadow: var(--shadow);
+    }
+    .team-card.active { border-color: var(--purple); background: #FAF7FF; }
+    .team-score-val { font-size: 2rem; font-weight: 900; color: var(--purple-dark); }
+
+    .board-cols {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+    }
+    .board-column {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px; text-align: center; box-shadow: var(--shadow);
+    }
+    .board-col-head {
+      background: var(--purple-soft); color: var(--purple-dark);
+      padding: 10px; border-radius: 12px; font-weight: 900; margin-bottom: 10px;
+    }
+    .tile-btn {
+      width: 100%; padding: 15px; margin-bottom: 8px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--bg-page);
+      font-size: 1.25rem; font-weight: 900; color: var(--purple-dark); cursor: pointer;
+    }
+    .tile-btn:hover:not(:disabled) { background: var(--purple); color: #fff; }
+    .tile-btn:disabled { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(20, 14, 36, 0.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 22px; max-width: 640px; width: 100%;
+      padding: 24px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    }
+    .q-box {
+      background: var(--bg-page); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 20px; margin: 16px 0;
+      font-size: 1.35rem; font-weight: 900; color: var(--text-main);
+    }
+    .ans-box {
+      display: none; background: #ECFDF5; border: 1.5px solid #6EE7B7;
+      color: #065F46; padding: 12px; border-radius: 12px; font-weight: 800; margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mini">
+      <div class="brand-badge">ب</div>
+      <div>
+        <strong>بالغلط</strong>
+        <span>اختر فروعك للعب ذكاءك واكسب نقاطك</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-ghost btn-sm" onclick="toggleSound()" id="sound-btn">🔊 الصوت مفعل</button>
+      <button class="btn btn-ghost btn-sm" onclick="showHowToPlay()">📖 طريقة اللعب</button>
+      <button class="btn btn-purple btn-sm" onclick="openPicker()">اختيار الفروع</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="picker-screen" class="screen active">
+      <div class="picker-header">
+        <div class="picker-title">
+          <h1>❖ الأقسام الرئيسية وفروعها المصورة</h1>
+          <p>اختر 6 فروع من أي قسم لبدء الجولة (يمكنك الضغط على الفرع لإضافته أو إزالته).</p>
+        </div>
+        <div class="picker-controls">
+          <span class="selected-pill" id="count-pill">⌄ المختار: 0 / 6</span>
+          <button class="btn btn-ghost btn-sm" onclick="clearBranches()">مسح الكل</button>
+          <button class="btn btn-ghost btn-sm" onclick="randomSix()">عشوائي (6) 🎲</button>
+        </div>
+      </div>
+
+      <div class="teams-strip">
+        <input id="t1-name" type="text" value="فريق الأول" placeholder="اسم الفريق الأول" />
+        <input id="t2-name" type="text" value="فريق الثاني" placeholder="اسم الفريق الثاني" />
+        <button class="btn btn-purple" onclick="launchBoard()">بدء اللعب 🚀</button>
+      </div>
+
+      <div class="cat-tabs" id="cat-tabs"></div>
+      <div id="category-showcase"></div>
+    </section>
+
+    <section id="board-screen" class="screen">
+      <div class="score-bar">
+        <div class="team-card active" id="card-t1">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="disp-t1" style="font-size:1.15rem;">فريق الأول</strong>
+            <span class="selected-pill" id="badge-t1">دورهم</span>
+          </div>
+          <div class="team-score-val" id="score-t1">0</div>
+          <div style="margin-top:8px; display:flex; gap:6px;">
+            <button class="btn btn-ghost btn-sm" onclick="modScore(1, 200)">+200</button>
+            <button class="btn btn-ghost btn-sm" onclick="modScore(1, -200)">-200</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
+          <button class="btn btn-ghost btn-sm" onclick="flipTurn()">تبديل الدور ⇄</button>
+          <button class="btn btn-purple btn-sm" onclick="openPicker()">تغيير الفروع</button>
+        </div>
+
+        <div class="team-card" id="card-t2">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong id="disp-t2" style="font-size:1.15rem;">فريق الثاني</strong>
+            <span class="selected-pill" id="badge-t2" style="display:none;">دورهم</span>
+          </div>
+          <div class="team-score-val" id="score-t2">0</div>
+          <div style="margin-top:8px; display:flex; gap:6px;">
+            <button class="btn btn-ghost btn-sm" onclick="modScore(2, 200)">+200</button>
+            <button class="btn btn-ghost btn-sm" onclick="modScore(2, -200)">-200</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="board-cols" id="board-cols"></div>
+    </section>
+  </main>
+
+  <div class="bottom-dock" id="bottom-dock">
+    <div style="font-weight:800; color:var(--text-muted);" id="dock-status">▶ اختر 6 فروع إضافية</div>
+    <button class="btn btn-purple" onclick="launchBoard()">ابدأ الجولة الآن</button>
+  </div>
+
+  <div class="modal-bg" id="q-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="selected-pill" id="q-meta">الفرع • 200</span>
+        <span class="selected-pill" id="q-timer">30 ثانية</span>
+      </div>
+      <div class="q-box" id="q-text">السؤال</div>
+      <div class="ans-box" id="q-ans">الإجابة</div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+        <button class="btn btn-ghost btn-sm" onclick="showAnswer()">👁️ كشف الإجابة</button>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-success btn-sm" id="win-t1" onclick="givePoints(1)">نقاط للفريق 1</button>
+        <button class="btn btn-success btn-sm" id="win-t2" onclick="givePoints(2)">نقاط للفريق 2</button>
+        <button class="btn btn-danger btn-sm" onclick="givePoints(0)">لا أحد أجاب</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      {
+        id: "gaming",
+        num: "1",
+        title: "القيمنق والألعاب الإلكترونية",
+        subtitle: "ألعاب، بطولات، شخصيات، وتحديات جماعية سريعة",
+        bannerBg: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=70",
+        branches: [
+          {
+            id: "fortnite",
+            name: "فورتنايت",
+            icon: "🔨",
+            img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما اسم المورد الأساسي للبناء في فورتنايت؟", a: "الخشب (Wood) والطوب والمعدن" },
+              400: { q: "كم عدد اللاعبين في المباراة الواحدة في طور الباتل رويال الكلاسيكي؟", a: "100 لاعب" },
+              600: { q: "ما اسم الدائرة التي تقلص ساحة اللعب وتلحق الضرر خارجها؟", a: "العاصفة (The Storm)" }
+            }
+          },
+          {
+            id: "minecraft",
+            name: "ماينكرافت",
+            icon: "🧊",
+            img: "https://images.unsplash.com/photo-1587573093177-2c064149bb74?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما اسم البُعد الأخير الذي يضم تنين النهاية (Ender Dragon)؟", a: "الإند (The End)" },
+              400: { q: "ما الأداة المطلوبة لاستخراج خام الألماس (Diamond)؟", a: "بيكاكس حديدي أو أعلى" },
+              600: { q: "ما اسم الوحش الذي يقفز فوق الجدران ولا يشتعل في الشمس؟", a: "العنكبوت (Spider)" }
+            }
+          },
+          {
+            id: "fc",
+            name: "فيفا / EA FC",
+            icon: "⚽",
+            img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما اسم طور بناء التشكيلات الشهير في EA FC؟", a: "ألتيميت تيم (Ultimate Team)" },
+              400: { q: "ماذا يرمز حرف R في أزرار التحكم عند التسديد المقوس؟", a: "تسديدة مقوسة (Finesse / R1 أو RB)" },
+              600: { q: "ما اسم البطاقة الخاصة التي تُمنح للاعبي التشكيلة المثالية للأسبوع؟", a: "TOTW (فريق الأسبوع)" }
+            }
+          }
+        ]
+      },
+      {
+        id: "sports",
+        num: "2",
+        title: "عالم الكورة والرياضة",
+        subtitle: "أندية، منتخبات، أرقام قياسية ولحظات لا تُنسى",
+        bannerBg: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=70",
+        branches: [
+          {
+            id: "hilal_saudi",
+            name: "الهلال والكرة السعودية",
+            icon: "🔵",
+            img: "https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما لقب نادي الهلال الأشهر جماهيرياً؟", a: "الزعيم" },
+              400: { q: "في أي مدينة تأسس نادي الهلال؟", a: "الرياض" },
+              600: { q: "كم مرة تأهل المنتخب السعودي لكأس العالم؟", a: "6 مرات (1994، 1998، 2002، 2006، 2018، 2022)" }
+            }
+          },
+          {
+            id: "champions",
+            name: "دوري الأبطال والمونديال",
+            icon: "🏆",
+            img: "https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "كم مدة شوط المباراة الأصلي في كرة القدم؟", a: "45 دقيقة" },
+              400: { q: "من هو أكثر لاعب تسجيلاً للأهداف في تاريخ كأس العالم؟", a: "ميروسلاف كلوزه (16 هدفاً)" },
+              600: { q: "أي منتخب فاز بكأس العالم 2022 في قطر؟", a: "الأرجنتين" }
+            }
+          }
+        ]
+      },
+      {
+        id: "anime",
+        num: "3",
+        title: "الأنمي والكرتون",
+        subtitle: "شخصيات أيقونية، قتالات، وعوالم لا تُنسى",
+        bannerBg: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1200&q=70",
+        branches: [
+          {
+            id: "onepiece",
+            name: "ون بيس وأنميات شونين",
+            icon: "🏴‍☠️",
+            img: "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما اسم بطل أنمي ون بيس الذي يرتدي قبعة القش؟", a: "مونكي دي لوفي" },
+              400: { q: "ما اسم فاكهة الشيطان التي أكلها لوفي؟", a: "غومو غومو نو مي (المطاط)" },
+              600: { q: "ما اسم سياف طاقم قبعة القش الذي يطمح أن يكون الأعظم؟", a: "رورونوا زورو" }
+            }
+          },
+          {
+            id: "classics",
+            name: "كرتون الطيبين",
+            icon: "📺",
+            img: "https://images.unsplash.com/photo-1560972550-aba3456b5564?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما اسم الكابتن الشهير في كرتون الكابتن ماجد؟", a: "ماجد كامل" },
+              400: { q: "ما اسم القطة الزرقاء الآلية التي تأتي من المستقبل؟", a: "عبقور (Doraemon)" },
+              600: { q: "ما اسم الفتى المحقق الذي تقلص حجمه في المحقق كونان؟", a: "سينشي كودو" }
+            }
+          }
+        ]
+      },
+      {
+        id: "food",
+        num: "4",
+        title: "الأكل والمطاعم والطبخ",
+        subtitle: "أطباق شعبية، وصفات، ومأكولات حول العالم",
+        bannerBg: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=70",
+        branches: [
+          {
+            id: "kabsa_khaleeji",
+            name: "الأكلات الشعبية والكبسة",
+            icon: "🍲",
+            img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما المكون الأساسي في طبق الكبسة بجانب اللحم أو الدجاج؟", a: "الأرز" },
+              400: { q: "ما هي الأكلة الشعبية النجدية المصنوعة من القرص والمرق؟", a: "الجريش أو القرصان" },
+              600: { q: "ما اسم التوابل المجففة السوداء التي تعطي الكبسة نكهة مميزة؟", a: "اللومي (الليمون الأسود المجفف)" }
+            }
+          }
+        ]
+      },
+      {
+        id: "cars",
+        num: "5",
+        title: "السيارات والمحركات",
+        subtitle: "سرعات، علامات تجارية، وتفاصيل المحركات",
+        bannerBg: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=70",
+        branches: [
+          {
+            id: "supercars",
+            name: "سيارات رياضية وكلاسيكية",
+            icon: "🏎️",
+            img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70",
+            q: {
+              200: { q: "ما هي الشركة المصنعة لسيارة لاند كروزر؟", a: "تويوتا (Toyota)" },
+              400: { q: "ماذا يعني اختصار SUV في عالم السيارات؟", a: "Sport Utility Vehicle (مركبة رياضية متعددة الاستخدامات)" },
+              600: { q: "ما اسم الشركة الإيطالية الشهيرة ذات شعار الحصان الجامح؟", a: "فيراري (Ferrari)" }
+            }
+          }
+        ]
+      }
+    ];
+
+    let activeCat = "all";
+    let selected = [];
+    let scores = { 1: 0, 2: 0 };
+    let turn = 1;
+    let used = {};
+    let currentQ = null;
+    let timer = null;
+    let soundOn = true;
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("sound-btn").textContent = soundOn ? "🔊 الصوت مفعل" : "🔇 مكتوم";
+    }
+
+    function showHowToPlay() {
+      alert("طريقة اللعب:\n1. اختر 6 فروع من الأقسام المصورة.\n2. ابدأ الجولة واختر الفرع وقيمة النقاط (200، 400، 600).\n3. أجب خلال الوقت المحدد ثم امنح النقاط للفريق الفائز.");
+    }
+
+    function openPicker() {
+      document.getElementById("board-screen").classList.remove("active");
+      document.getElementById("picker-screen").classList.add("active");
+      document.getElementById("bottom-dock").style.display = "flex";
+      renderPicker();
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("cat-tabs");
+      const allBtn = `<button class="cat-tab ${activeCat === "all" ? "active" : ""}" onclick="setCat('all')">الكل (${CATEGORIES.length})</button>`;
+      const items = CATEGORIES.map(c =>
+        `<button class="cat-tab ${activeCat === c.id ? "active" : ""}" onclick="setCat('${c.id}')">${c.num}. ${c.title}</button>`
+      ).join("");
+      tabsEl.innerHTML = allBtn + items;
+    }
+
+    function setCat(id) {
+      activeCat = id;
+      renderPicker();
+    }
+
+    function toggleBranch(id) {
+      const idx = selected.indexOf(id);
+      if (idx > -1) selected.splice(idx, 1);
+      else {
+        if (selected.length >= 6) {
+          alert("يمكنك اختيار 6 فروع كحد أقصى!");
+          return;
+        }
+        selected.push(id);
+      }
+      renderPicker();
+    }
+
+    function clearBranches() {
+      selected = [];
+      renderPicker();
+    }
+
+    function randomSix() {
+      const pool = [];
+      CATEGORIES.forEach(c => c.branches.forEach(b => pool.push(b.id)));
+      pool.sort(() => Math.random() - 0.5);
+      selected = pool.slice(0, 6);
+      renderPicker();
+    }
+
+    function renderPicker() {
+      renderTabs();
+      document.getElementById("count-pill").textContent = `⌄ المختار: ${selected.length} / 6`;
+      const rem = Math.max(0, 6 - selected.length);
+      document.getElementById("dock-status").textContent = rem > 0 ? `▶ اختر ${rem} فروع إضافية` : "✓ جاهز لبدء الجولة (6/6)";
+
+      const list = activeCat === "all" ? CATEGORIES : CATEGORIES.filter(c => c.id === activeCat);
+      const box = document.getElementById("category-showcase");
+      box.innerHTML = list.map(cat => `
+        <div class="category-banner" style="background-image:url('${cat.bannerBg}')">
+          <div class="banner-content">
+            <h2>${cat.num}. ${cat.title}</h2>
+            <p>${cat.subtitle}</p>
+          </div>
+        </div>
+        <div class="branches-row">
+          ${cat.branches.map(b => {
+            const isSel = selected.includes(b.id);
+            return `
+              <div class="media-card ${isSel ? "selected" : ""}" onclick="toggleBranch('${b.id}')">
+                <div class="media-thumb" style="background-image:url('${b.img}')">
+                  <div class="plus-btn">${isSel ? "✓" : "+"}</div>
+                  <div class="icon-badge">${b.icon}</div>
+                  <div class="thumb-title">${b.name}</div>
+                </div>
+                <div class="media-footer">
+                  <span>${isSel ? "تمت الإضافة" : "اضغط للاختيار"}</span>
+                  <span>200 • 400 • 600</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+    }
+
+    function findBranch(id) {
+      for (const c of CATEGORIES) {
+        const f = c.branches.find(b => b.id === id);
+        if (f) return f;
+      }
+      return null;
+    }
+
+    function launchBoard() {
+      if (selected.length < 2) {
+        alert("اختر فرعين على الأقل (يفضل 6 فروع) لبدء اللعب!");
+        return;
+      }
+      document.getElementById("disp-t1").textContent = document.getElementById("t1-name").value.trim() || "فريق الأول";
+      document.getElementById("disp-t2").textContent = document.getElementById("t2-name").value.trim() || "فريق الثاني";
+      document.getElementById("win-t1").textContent = `نقاط لـ ${document.getElementById("disp-t1").textContent}`;
+      document.getElementById("win-t2").textContent = `نقاط لـ ${document.getElementById("disp-t2").textContent}`;
+
+      document.getElementById("picker-screen").classList.remove("active");
+      document.getElementById("board-screen").classList.add("active");
+      document.getElementById("bottom-dock").style.display = "none";
+      drawBoard();
+    }
+
+    function drawBoard() {
+      document.getElementById("score-t1").textContent = scores[1];
+      document.getElementById("score-t2").textContent = scores[2];
+      document.getElementById("card-t1").classList.toggle("active", turn === 1);
+      document.getElementById("card-t2").classList.toggle("active", turn === 2);
+      document.getElementById("badge-t1").style.display = turn === 1 ? "inline-block" : "none";
+      document.getElementById("badge-t2").style.display = turn === 2 ? "inline-block" : "none";
+
+      const cols = document.getElementById("board-cols");
+      cols.innerHTML = selected.map(bid => {
+        const b = findBranch(bid);
+        return `
+          <div class="board-column">
+            <div class="board-col-head">${b.icon} ${b.name}</div>
+            ${[200, 400, 600].map(pts => {
+              const key = `${bid}_${pts}`;
+              return `<button class="tile-btn" ${used[key] ? "disabled" : ""} onclick="ask('${bid}', ${pts})">${pts}</button>`;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function modScore(t, d) {
+      scores[t] += d;
+      drawBoard();
+    }
+
+    function flipTurn() {
+      turn = turn === 1 ? 2 : 1;
+      drawBoard();
+    }
+
+    function ask(bid, pts) {
+      const b = findBranch(bid);
+      const item = b.q[pts];
+      currentQ = { bid, pts, item };
+      document.getElementById("q-meta").textContent = `${b.name} • ${pts} نقطة`;
+      document.getElementById("q-text").textContent = item.q;
+      document.getElementById("q-ans").textContent = `الإجابة: ${item.a}`;
+      document.getElementById("q-ans").style.display = "none";
+      document.getElementById("q-modal").classList.add("open");
+
+      clearInterval(timer);
+      let sec = 30;
+      document.getElementById("q-timer").textContent = `${sec} ثانية`;
+      timer = setInterval(() => {
+        sec--;
+        document.getElementById("q-timer").textContent = sec > 0 ? `${sec} ثانية` : "انتهى الوقت";
+        if (sec <= 0) clearInterval(timer);
+      }, 1000);
+    }
+
+    function showAnswer() {
+      document.getElementById("q-ans").style.display = "block";
+    }
+
+    function givePoints(winner) {
+      clearInterval(timer);
+      if (winner === 1) scores[1] += currentQ.pts;
+      if (winner === 2) scores[2] += currentQ.pts;
+      used[`${currentQ.bid}_${currentQ.pts}`] = true;
+      turn = turn === 1 ? 2 : 1;
+      document.getElementById("q-modal").classList.remove("open");
+      currentQ = null;
+      drawBoard();
+    }
+
+    renderPicker();
+  </script>
+</body>
+</html>
